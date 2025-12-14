@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Giriş Yap - Ürün Borsası</title>
+    <meta charset="UTF-8" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4" style="margin-top: 100px;">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="card-title text-center mb-4">Giriş Yap</h3>
+                        <div th:if="${param.error}" class="alert alert-danger">
+                            Geçersiz kullanıcı adı veya şifre.
+                        </div>
+                        <div th:if="${param.logout}" class="alert alert-success">
+                            Başarıyla çıkış yaptınız.
+                        </div>
+                        <div th:if="${param.register_success}" class="alert alert-success">
+                            Kayıt başarılı! Lütfen giriş yapın.
+                        </div>
+                        <form th:action="@{/login}" method="post">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Kullanıcı Adı</label>
+                                <input type="text" id="username" name="username" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Şifre</label>
+                                <input type="password" id="password" name="password" class="form-control" required>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Giriş Yap</button>
+                            </div>
+                        </form>
+                        <div class="text-center mt-3">
+                            <p>Hesabınız yok mu? <a th:href="@{/register}">Kayıt Olun</a></p>
+                        </div>
+                        <hr>
+                        <div class="text-center">
+                            <a href="/piyasalar" class="text-decoration-none text-secondary">← Ana Sayfaya Dön</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
